@@ -163,7 +163,12 @@ func getScaleFactorsMpeg2(m *bits.Bits, header frameheader.FrameHeader, sideInfo
 		} else {
 			for x := 0; x < 13; x++ {
 				for i := 0; i < 3; i++ {
-					md.ScalefacS[0][ch][x][i] = scaleFactors[(x*3)+i]
+					// Mixed blocks (n == 2) produce only 38 scale factors, so
+					// guard against reading past the slice to avoid a panic on
+					// crafted or mixed-block MPEG-2 frames.
+					if idx := (x * 3) + i; idx < len(scaleFactors) {
+						md.ScalefacS[0][ch][x][i] = scaleFactors[idx]
+					}
 				}
 			}
 		}

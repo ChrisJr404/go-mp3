@@ -99,6 +99,13 @@ func TestFuzzing(t *testing.T) {
 			"00000000000000000000" +
 			"00000000000000000000" +
 			"0000000000000",
+		// #25: MPEG-2 (LSF) mixed-block frame; the scale factors for a
+		// mixed block only fill 38 entries, which previously overran the
+		// short-block scale factor slice in getScaleFactorsMpeg2.
+		"\xff\xf27000000000\xdd00000000000" +
+			"00000000000000000000" +
+			"00000000000000000000" +
+			"00000000",
 	}
 	for _, input := range inputs {
 		b := bytes.NewReader([]byte(input))
